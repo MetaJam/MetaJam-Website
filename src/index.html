@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="MetaJam is a meta-analysis module for jamovi, powered mainly by the R package meta."
+      content="MetaJam is a meta-analysis module for jamovi, powered by the R package meta."
     />
     <meta name="theme-color" content="#f6f8fb" />
-    <title>MetaJam Docs</title>
+    <title>MetaJam — Meta-Analysis for jamovi</title>
     <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,19 +19,20 @@
     <link rel="preload" href="./assets/analysis-metajam.svg" as="image" />
     <script>
       (() => {
+        let savedTheme = null;
         try {
-          const savedTheme = localStorage.getItem("metajam-theme");
-          const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-            .matches
-            ? "dark"
-            : "light";
-          document.documentElement.dataset.theme = savedTheme || systemTheme;
+          savedTheme = localStorage.getItem("metajam-theme");
         } catch {
-          document.documentElement.dataset.theme = "dark";
+          // Storage can be unavailable in private or restricted browser contexts.
         }
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+          .matches
+          ? "dark"
+          : "light";
+        document.documentElement.dataset.theme = savedTheme || systemTheme;
       })();
     </script>
-    <link rel="stylesheet" href="./styles.css?v=20260718-citation-nav-docs" />
+    <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -48,6 +49,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#metajam">MetaJam</a>
         <a href="#analyses">Analyses</a>
+        <a href="#features">Features</a>
         <a href="#releases">Releases</a>
         <a href="#screenshots">Screenshots</a>
         <a href="#support">Support</a>
@@ -64,9 +66,7 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <h1>MetaJam</h1>
-            <p>
-              Meta-analysis for jamovi, powered mainly by the R package meta.
-            </p>
+            <p>Meta-analysis for jamovi, powered by the R package meta.</p>
             <div class="hero-notice" aria-label="License and DOI">
               <span class="notice-chip">
                 <svg class="notice-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -93,10 +93,14 @@
               </a>
             </div>
             <div class="button-row" aria-label="MetaJam actions">
-              <button class="button primary is-disabled" type="button" disabled>
+              <a class="button primary" href="#releases">Releases</a>
+              <button
+                class="button secondary is-disabled"
+                type="button"
+                disabled
+              >
                 Docs coming soon
               </button>
-              <a class="button secondary" href="#releases">Releases</a>
               <a
                 class="icon-link"
                 href="https://github.com/MetaJam/MetaJam"
@@ -126,139 +130,97 @@
       <section
         id="analyses"
         class="section analyses"
-        data-layout-family="consolidated analysis overview"
+        data-layout-family="2x2 analysis grid"
       >
         <div class="section-copy">
           <h2>Analyses</h2>
-          <p>
-            Available meta-analysis workflows and the main analysis options in
-            one compact overview.
-          </p>
         </div>
-        <div class="analysis-overview">
+        <div class="analysis-grid">
           <article class="analysis-card">
-            <span class="card-kicker">Available Analyses</span>
-            <div class="analysis-entity-list">
-              <section
-                class="analysis-entity"
-                aria-labelledby="two-group-analysis-title"
-              >
-                <h3 id="two-group-analysis-title">Two-Group</h3>
-                <dl class="feature-list nested-feature-list">
-                  <div>
-                    <dt>Continuous Outcomes</dt>
-                    <dd>
-                      Analyze continuous outcome data using means, standard
-                      deviations, and sample sizes for the experimental and
-                      control groups.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Binary Outcomes</dt>
-                    <dd>
-                      Analyze binary outcome data using event counts and sample
-                      sizes for the experimental and control groups.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Incidence Rate Outcomes</dt>
-                    <dd>
-                      Analyze incidence rate outcome data using event counts and
-                      person-time for the experimental and control groups.
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-              <section
-                class="analysis-entity"
-                aria-labelledby="single-group-analysis-title"
-              >
-                <h3 id="single-group-analysis-title">Single-Group</h3>
-                <dl class="feature-list nested-feature-list">
-                  <div>
-                    <dt>Single Means</dt>
-                    <dd>
-                      Analyze single-group data using means, standard
-                      deviations, and sample sizes.
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>Single Proportions</dt>
-                    <dd>
-                      Analyze single-group data using event counts and sample
-                      sizes.
-                    </dd>
-                  </div>
-                </dl>
-              </section>
-              <section
-                class="analysis-entity"
-                aria-labelledby="precomputed-analysis-title"
-              >
-                <h3 id="precomputed-analysis-title">
-                  Precomputed Effect Sizes
-                </h3>
-                <p>
+            <h3 class="card-kicker">Two-Group Meta-Analysis</h3>
+            <dl class="feature-list">
+              <div>
+                <dt>Continuous Outcomes</dt>
+                <dd>
+                  Analyze continuous outcome data using means, standard
+                  deviations, and sample sizes.
+                </dd>
+              </div>
+              <div>
+                <dt>Binary Outcomes</dt>
+                <dd>
+                  Analyze binary outcome data using event counts and sample
+                  sizes.
+                </dd>
+              </div>
+              <div>
+                <dt>Incidence Rate Outcomes</dt>
+                <dd>
+                  Analyze incidence rate outcome data using event counts and
+                  person-time.
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="analysis-card">
+            <h3 class="card-kicker">Single-Group Meta-Analysis</h3>
+            <dl class="feature-list">
+              <div>
+                <dt>Single Means</dt>
+                <dd>
+                  Analyze single-group data using means, standard deviations,
+                  and sample sizes.
+                </dd>
+              </div>
+              <div>
+                <dt>Single Proportions</dt>
+                <dd>
+                  Analyze single-group data using event counts and sample sizes.
+                </dd>
+              </div>
+              <div>
+                <dt>Single Incidence Rates</dt>
+                <dd>
+                  Analyze single-group data using event counts and person-time.
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="analysis-card">
+            <h3 class="card-kicker">Other Meta-Analyses</h3>
+            <dl class="feature-list">
+              <div>
+                <dt>Correlations</dt>
+                <dd>Analyze correlation coefficients with sample sizes.</dd>
+              </div>
+              <div>
+                <dt>Precomputed Effect Sizes</dt>
+                <dd>
                   Analyze precomputed effect sizes with standard errors or
                   confidence intervals.
-                </p>
-              </section>
-              <section
-                class="analysis-entity"
-                aria-labelledby="risk-of-bias-analysis-title"
-              >
-                <h3 id="risk-of-bias-analysis-title">Risk of Bias Plots</h3>
-                <p>
+                </dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="analysis-card analysis-card--tools">
+            <h3 class="card-kicker">Supporting Tools</h3>
+            <dl class="feature-list">
+              <div>
+                <dt>Forest Plot Builder</dt>
+                <dd>
+                  Create customizable forest plots from effect sizes and
+                  confidence intervals.
+                </dd>
+              </div>
+              <div>
+                <dt>Risk of Bias Plots</dt>
+                <dd>
                   Create summary and traffic light plots from risk-of-bias
                   assessments using RoB 2, RoB 2 (cluster), ROBINS-I, ROBINS-E,
                   QUADAS-2, and QUIPS.
-                </p>
-              </section>
-            </div>
-          </article>
-
-          <article id="analysis-options" class="analysis-card">
-            <span class="card-kicker">Analysis Options</span>
-            <dl class="feature-list">
-              <div>
-                <dt>Model Settings</dt>
-                <dd>
-                  Fit common-effect and random-effects models with various
-                  effect measures and heterogeneity estimators.
-                </dd>
-              </div>
-              <div>
-                <dt>Subgroup Analysis</dt>
-                <dd>
-                  Compare effects and test for differences across subgroups.
-                </dd>
-              </div>
-              <div>
-                <dt>Meta-Regression</dt>
-                <dd>
-                  Fit meta-regression models to explore the effect of continuous
-                  and categorical predictors.
-                </dd>
-              </div>
-              <div>
-                <dt>Leave-One-Out Analysis</dt>
-                <dd>
-                  Evaluate the influence of individual studies by omitting them
-                  one at a time.
-                </dd>
-              </div>
-              <div>
-                <dt>Cumulative Meta-Analysis</dt>
-                <dd>
-                  Examine how the pooled effect changes as studies are added
-                  sequentially in a selected order.
-                </dd>
-              </div>
-              <div>
-                <dt>Publication Bias</dt>
-                <dd>
-                  Assess publication bias using funnel plots, trim-and-fill
-                  analysis, and the Doi plot / LFK index.
                 </dd>
               </div>
             </dl>
@@ -267,18 +229,67 @@
       </section>
 
       <section
-        id="releases"
-        class="section releases"
-        data-layout-family="release card scroll rail"
+        id="features"
+        class="section features"
+        data-layout-family="3x2 feature grid"
       >
         <div class="section-copy">
-          <h2>Release notes</h2>
+          <h2>Meta-Analysis Features</h2>
         </div>
-        <div class="scroll-region">
-          <div class="card-track" id="releaseTrack" aria-live="polite">
-            <article class="skeleton-card" aria-hidden="true"></article>
-            <article class="skeleton-card" aria-hidden="true"></article>
-          </div>
+        <div class="features-grid">
+          <article class="feature-card">
+            <h3>Model Settings</h3>
+            <p>
+              Fit common-effect and random-effects models with various effect
+              measures and heterogeneity estimators.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Subgroup Analysis</h3>
+            <p>Compare effects and test for differences across subgroups.</p>
+          </article>
+          <article class="feature-card">
+            <h3>Meta-Regression</h3>
+            <p>
+              Fit meta-regression models to explore the effect of continuous and
+              categorical predictors.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Leave-One-Out Analysis</h3>
+            <p>
+              Evaluate the influence of individual studies by omitting them one
+              at a time.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Cumulative Meta-Analysis</h3>
+            <p>
+              Examine how the pooled effect changes as studies are added
+              sequentially in a selected order.
+            </p>
+          </article>
+          <article class="feature-card">
+            <h3>Publication Bias</h3>
+            <p>
+              Assess publication bias using funnel plots, trim-and-fill
+              analysis, and the Doi plot / LFK index.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="releases"
+        class="section releases"
+        data-layout-family="collapsible release changelog"
+      >
+        <div class="section-copy">
+          <h2>Release Notes</h2>
+        </div>
+        <div class="release-list" id="releaseTrack" aria-live="polite">
+          <div class="skeleton-release" aria-hidden="true"></div>
+          <div class="skeleton-release" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -304,7 +315,7 @@
         data-layout-family="stacked contact rail"
       >
         <div class="section-copy">
-          <h2>Help &amp; support</h2>
+          <h2>Help &amp; Support</h2>
           <p>
             This module is actively being developed. Questions, issues, and
             feature ideas are welcome.
@@ -318,15 +329,11 @@
             rel="noreferrer"
           >
             <span>Open an issue</span>
-            <small
-              >Use GitHub for reproducible reports and feature ideas.</small
-            >
+            <small>Report bugs or suggest features on GitHub.</small>
           </a>
           <a class="support-link" href="mailto:metajamteam@gmail.com">
             <span>Email the team</span>
-            <small
-              >Use email for questions that are better handled directly.</small
-            >
+            <small>Write to metajamteam@gmail.com for general questions.</small>
           </a>
         </div>
       </section>
@@ -342,7 +349,7 @@
             <span class="citation-icon cite-mark"></span>
           </div>
           <div class="citation-copy">
-            <h2 class="nowrap-heading">Citation &amp; star</h2>
+            <h2 class="nowrap-heading">Citation &amp; Star</h2>
             <p>
               If MetaJam helps your research or work, cite the module and star
               the GitHub repository.
@@ -383,7 +390,9 @@
           data-dialog-close
           aria-label="Close preview"
         >
-          &times;
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 18 18M18 6 6 18" />
+          </svg>
         </button>
         <button
           class="gallery-nav previous"
@@ -391,7 +400,9 @@
           data-gallery-previous
           aria-label="Previous screenshot"
         >
-          &lsaquo;
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m15 5-7 7 7 7" />
+          </svg>
         </button>
         <img id="dialogImage" alt="" />
         <button
@@ -400,7 +411,9 @@
           data-gallery-next
           aria-label="Next screenshot"
         >
-          &rsaquo;
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m9 5 7 7-7 7" />
+          </svg>
         </button>
         <p id="dialogTitle"></p>
       </div>
@@ -418,20 +431,30 @@
           data-citation-close
           aria-label="Close citation dialog"
         >
-          &times;
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6 18 18M18 6 6 18" />
+          </svg>
         </button>
         <span class="dialog-kicker">Citation</span>
         <h2 id="citationDialogTitle" class="nowrap-heading">How to cite</h2>
         <p>
-          Use this formatted citation in manuscripts, reports, or reference
-          managers.
+          Copy the citation below for manuscripts and reports, or download
+          CITATION.cff for reference managers.
         </p>
         <div class="citation-output" data-citation-text aria-live="polite">
           Citation details are loading.
         </div>
         <div class="button-row citation-dialog-actions">
-          <a
+          <button
             class="button primary"
+            type="button"
+            data-citation-copy
+            disabled
+          >
+            Copy citation
+          </button>
+          <a
+            class="button secondary"
             data-citation-download
             href="./assets/generated/CITATION.cff"
             download
@@ -441,6 +464,6 @@
       </div>
     </dialog>
 
-    <script src="./app.js?v=20260718-citation-nav-docs" type="module"></script>
+    <script src="./app.js" type="module"></script>
   </body>
 </html>

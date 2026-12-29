@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="MetaJam documentation is coming soon." />
     <meta name="theme-color" content="#f6f8fb" />
-    <title>Docs coming soon - MetaJam Docs</title>
+    <title>Docs coming soon — MetaJam</title>
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,26 +15,27 @@
     />
     <script>
       (() => {
+        let savedTheme = null;
         try {
-          const savedTheme = localStorage.getItem("metajam-theme");
-          const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
-            .matches
-            ? "dark"
-            : "light";
-          document.documentElement.dataset.theme = savedTheme || systemTheme;
+          savedTheme = localStorage.getItem("metajam-theme");
         } catch {
-          document.documentElement.dataset.theme = "dark";
+          // Storage can be unavailable in private or restricted browser contexts.
         }
+        const systemTheme = window.matchMedia("(prefers-color-scheme: dark)")
+          .matches
+          ? "dark"
+          : "light";
+        document.documentElement.dataset.theme = savedTheme || systemTheme;
       })();
     </script>
-    <link rel="stylesheet" href="/styles.css?v=20260718-citation-nav-docs" />
+    <link rel="stylesheet" href="/styles.css" />
   </head>
   <body class="error-page docs-coming-soon">
     <main class="error-shell docs-shell" aria-labelledby="docs-title">
       <div class="error-content">
         <p class="error-code">Docs</p>
         <h1 id="docs-title">Coming soon</h1>
-        <p>The MetaJam documentation area is being prepared.</p>
+        <p>MetaJam documentation is on the way.</p>
         <div class="button-row">
           <a class="button primary" href="/">
             <span class="button-icon home-mark" aria-hidden="true"></span>
