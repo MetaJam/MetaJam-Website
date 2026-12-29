@@ -20,12 +20,15 @@ const types = {
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
   ".gif": "image/gif",
-  ".avif": "image/avif"
+  ".avif": "image/avif",
 };
 
 function safePath(urlPath) {
   const decoded = decodeURIComponent(urlPath.split("?")[0]);
-  const target = path.resolve(root, decoded === "/" ? "index.html" : decoded.slice(1));
+  const target = path.resolve(
+    root,
+    decoded === "/" ? "index.html" : decoded.slice(1),
+  );
   if (!target.startsWith(root + path.sep) && target !== root) {
     return null;
   }
@@ -42,9 +45,14 @@ const server = http.createServer(async (request, response) => {
 
   try {
     const stat = await fs.stat(target);
-    const fileTarget = stat.isDirectory() ? path.join(target, "index.html") : target;
+    const fileTarget = stat.isDirectory()
+      ? path.join(target, "index.html")
+      : target;
     const data = await fs.readFile(fileTarget);
-    response.writeHead(200, { "Content-Type": types[path.extname(fileTarget)] || "application/octet-stream" });
+    response.writeHead(200, {
+      "Content-Type":
+        types[path.extname(fileTarget)] || "application/octet-stream",
+    });
     response.end(data);
   } catch {
     try {

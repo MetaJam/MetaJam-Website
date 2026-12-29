@@ -11,7 +11,8 @@ const dist = path.join(root, "dist");
 const urls = {
   readme: "https://raw.githubusercontent.com/MetaJam/MetaJam/main/README.md",
   news: "https://raw.githubusercontent.com/MetaJam/MetaJam/refs/heads/main/NEWS.md",
-  citation: "https://raw.githubusercontent.com/MetaJam/MetaJam/refs/heads/main/CITATION.cff"
+  citation:
+    "https://raw.githubusercontent.com/MetaJam/MetaJam/refs/heads/main/CITATION.cff",
 };
 
 function assertInsideRoot(target) {
@@ -36,7 +37,9 @@ function fetchText(url) {
     https
       .get(url, (response) => {
         if (response.statusCode < 200 || response.statusCode >= 300) {
-          reject(new Error(`Request failed for ${url}: ${response.statusCode}`));
+          reject(
+            new Error(`Request failed for ${url}: ${response.statusCode}`),
+          );
           response.resume();
           return;
         }
@@ -83,16 +86,22 @@ function extractReleaseVersion(title) {
 
 function renderInline(markdown) {
   const links = [];
-  let safe = escapeHtml(markdown).replace(/\[([^\]]+)]\(([^)]+)\)/g, (match, label, href) => {
-    const id = links.length;
-    links.push({ label, href });
-    return `@@LINK${id}@@`;
-  });
+  let safe = escapeHtml(markdown).replace(
+    /\[([^\]]+)]\(([^)]+)\)/g,
+    (match, label, href) => {
+      const id = links.length;
+      links.push({ label, href });
+      return `@@LINK${id}@@`;
+    },
+  );
   safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   links.forEach((link, index) => {
     const href = escapeHtml(link.href);
     const label = escapeHtml(link.label);
-    safe = safe.replace(`@@LINK${index}@@`, `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`);
+    safe = safe.replace(
+      `@@LINK${index}@@`,
+      `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`,
+    );
   });
   return safe;
 }
@@ -111,7 +120,9 @@ function renderMarkdown(lines) {
 
   function flushList() {
     if (list.length) {
-      html.push(`<ul>${list.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`);
+      html.push(
+        `<ul>${list.map((item) => `<li>${renderInline(item)}</li>`).join("")}</ul>`,
+      );
       list = [];
     }
   }
@@ -150,7 +161,7 @@ function parseNews(markdown) {
       current = {
         title: heading[2].trim(),
         level: heading[1].length,
-        lines: []
+        lines: [],
       };
       continue;
     }
@@ -164,7 +175,7 @@ function parseNews(markdown) {
     return {
       title: version,
       slug: slugify(version),
-      html: renderMarkdown(release.lines)
+      html: renderMarkdown(release.lines),
     };
   });
 }
@@ -178,7 +189,7 @@ function parseHeadings(markdown) {
     .map((match) => ({
       level: match[1].length,
       title: match[2].trim(),
-      slug: slugify(match[2].trim())
+      slug: slugify(match[2].trim()),
     }));
 }
 
@@ -191,7 +202,7 @@ function initialsFor(givenNames) {
         .split(".")
         .filter(Boolean)
         .map((part) => `${part[0].toUpperCase()}.`)
-        .join(" ")
+        .join(" "),
     )
     .join(" ");
 }
@@ -203,7 +214,8 @@ function formatAuthor(author) {
 function formatAuthorList(authors) {
   if (!authors.length) return "";
   if (authors.length === 1) return formatAuthor(authors[0]);
-  if (authors.length === 2) return `${formatAuthor(authors[0])} & ${formatAuthor(authors[1])}`;
+  if (authors.length === 2)
+    return `${formatAuthor(authors[0])} & ${formatAuthor(authors[1])}`;
   return `${authors.slice(0, -1).map(formatAuthor).join(", ")}, & ${formatAuthor(authors.at(-1))}`;
 }
 
@@ -222,7 +234,7 @@ function parseCitation(cff) {
     dateReleased: "",
     repositoryCode: "",
     license: "",
-    authors: []
+    authors: [],
   };
   let currentAuthor = null;
 
@@ -232,8 +244,10 @@ function parseCitation(cff) {
 
     if (line.startsWith("title:")) citation.title = cffValue(line);
     if (line.startsWith("doi:")) citation.doi = cffValue(line);
-    if (line.startsWith("date-released:")) citation.dateReleased = cffValue(line);
-    if (line.startsWith("repository-code:")) citation.repositoryCode = cffValue(line);
+    if (line.startsWith("date-released:"))
+      citation.dateReleased = cffValue(line);
+    if (line.startsWith("repository-code:"))
+      citation.repositoryCode = cffValue(line);
     if (line.startsWith("license:")) citation.license = cffValue(line);
 
     if (line.startsWith("- given-names:")) {
@@ -246,10 +260,13 @@ function parseCitation(cff) {
     }
   }
 
-  const year = citation.dateReleased ? citation.dateReleased.slice(0, 4) : "n.d.";
+  const year = citation.dateReleased
+    ? citation.dateReleased.slice(0, 4)
+    : "n.d.";
   const doiUrl = citation.doi ? `https://doi.org/${citation.doi}` : "";
   const authorText = formatAuthorList(citation.authors);
-  citation.formatted = `${authorText} (${year}). ${citation.title} [Computer software]. Zenodo. ${doiUrl}`.trim();
+  citation.formatted =
+    `${authorText} (${year}). ${citation.title} [Computer software]. Zenodo. ${doiUrl}`.trim();
   citation.download = "./assets/generated/CITATION.cff";
   return citation;
 }
@@ -260,14 +277,19 @@ async function listScreenshots() {
 
   const entries = await fs.readdir(source, { withFileTypes: true });
   const images = entries
-    .filter((entry) => entry.isFile() && /\.(png|jpe?g|webp|gif|avif)$/i.test(entry.name))
+    .filter(
+      (entry) =>
+        entry.isFile() && /\.(png|jpe?g|webp|gif|avif)$/i.test(entry.name),
+    )
     .map((entry) => {
       const name = entry.name;
-      const label = path.basename(name, path.extname(name)).replace(/[-_]+/g, " ");
+      const label = path
+        .basename(name, path.extname(name))
+        .replace(/[-_]+/g, " ");
       return {
         src: `./screenshots/${encodeURIComponent(name)}`,
         alt: `MetaJam screenshot: ${label}`,
-        title: label.replace(/\b\w/g, (char) => char.toUpperCase())
+        title: label.replace(/\b\w/g, (char) => char.toUpperCase()),
       };
     })
     .sort((a, b) => a.title.localeCompare(b.title));
@@ -291,7 +313,7 @@ async function build() {
   const [readme, news, citationCff] = await Promise.all([
     readLocalOrRemote("README.md", urls.readme),
     fetchText(urls.news),
-    fetchText(urls.citation)
+    fetchText(urls.citation),
   ]);
 
   const releases = parseNews(news);
@@ -300,21 +322,50 @@ async function build() {
   const screenshots = await listScreenshots();
 
   await Promise.all([
-    fs.copyFile(path.join(root, "src", "index.html"), path.join(dist, "index.html")),
-    fs.copyFile(path.join(root, "src", "404.html"), path.join(dist, "404.html")),
-    fs.copyFile(path.join(root, "src", "styles.css"), path.join(dist, "styles.css")),
+    fs.copyFile(
+      path.join(root, "src", "index.html"),
+      path.join(dist, "index.html"),
+    ),
+    fs.copyFile(
+      path.join(root, "src", "404.html"),
+      path.join(dist, "404.html"),
+    ),
+    fs.copyFile(
+      path.join(root, "src", "styles.css"),
+      path.join(dist, "styles.css"),
+    ),
     fs.copyFile(path.join(root, "src", "app.js"), path.join(dist, "app.js")),
     copyIfExists(path.join(root, "src", "docs"), path.join(dist, "docs")),
     copyIfExists(path.join(root, "assets"), path.join(dist, "assets")),
-    copyIfExists(path.join(root, "screenshots"), path.join(dist, "screenshots")),
-    fs.writeFile(path.join(dist, "assets", "generated", "releases.json"), JSON.stringify(releases, null, 2)),
-    fs.writeFile(path.join(dist, "assets", "generated", "screenshots.json"), JSON.stringify(screenshots, null, 2)),
-    fs.writeFile(path.join(dist, "assets", "generated", "readme-headings.json"), JSON.stringify(headings, null, 2)),
-    fs.writeFile(path.join(dist, "assets", "generated", "citation.json"), JSON.stringify(citation, null, 2)),
-    fs.writeFile(path.join(dist, "assets", "generated", "CITATION.cff"), citationCff)
+    copyIfExists(
+      path.join(root, "screenshots"),
+      path.join(dist, "screenshots"),
+    ),
+    fs.writeFile(
+      path.join(dist, "assets", "generated", "releases.json"),
+      JSON.stringify(releases, null, 2),
+    ),
+    fs.writeFile(
+      path.join(dist, "assets", "generated", "screenshots.json"),
+      JSON.stringify(screenshots, null, 2),
+    ),
+    fs.writeFile(
+      path.join(dist, "assets", "generated", "readme-headings.json"),
+      JSON.stringify(headings, null, 2),
+    ),
+    fs.writeFile(
+      path.join(dist, "assets", "generated", "citation.json"),
+      JSON.stringify(citation, null, 2),
+    ),
+    fs.writeFile(
+      path.join(dist, "assets", "generated", "CITATION.cff"),
+      citationCff,
+    ),
   ]);
 
-  console.log(`Built MetaJam docs with ${releases.length} release card(s), ${screenshots.length} screenshot(s), and ${headings.length} README heading(s).`);
+  console.log(
+    `Built MetaJam docs with ${releases.length} release card(s), ${screenshots.length} screenshot(s), and ${headings.length} README heading(s).`,
+  );
 }
 
 build().catch((error) => {

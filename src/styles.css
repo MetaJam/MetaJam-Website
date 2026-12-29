@@ -1,6 +1,8 @@
 :root {
   color-scheme: light;
-  --font-sans: "IBM Plex Sans", Aptos, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:
+    "IBM Plex Sans", Aptos, "Segoe UI", system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
   --font-mono: "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
   --logo-blue: #3e6da9;
   --logo-blue-light: #6b9de8;
@@ -126,9 +128,22 @@ body {
   margin: 0;
   min-width: 320px;
   background:
-    radial-gradient(circle at 16% 8%, color-mix(in srgb, var(--accent-soft) 72%, transparent), transparent 33rem),
-    radial-gradient(circle at 88% 22%, color-mix(in srgb, var(--gold-soft) 58%, transparent), transparent 28rem),
-    linear-gradient(180deg, var(--bg), color-mix(in srgb, var(--bg) 86%, var(--surface-tint)) 52%, var(--bg)),
+    radial-gradient(
+      circle at 16% 8%,
+      color-mix(in srgb, var(--accent-soft) 72%, transparent),
+      transparent 33rem
+    ),
+    radial-gradient(
+      circle at 88% 22%,
+      color-mix(in srgb, var(--gold-soft) 58%, transparent),
+      transparent 28rem
+    ),
+    linear-gradient(
+      180deg,
+      var(--bg),
+      color-mix(in srgb, var(--bg) 86%, var(--surface-tint)) 52%,
+      var(--bg)
+    ),
     var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -144,7 +159,13 @@ body::before {
   z-index: -1;
   pointer-events: none;
   content: "";
-  background: linear-gradient(90deg, color-mix(in srgb, var(--bg-elevated) 38%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--bg-elevated) 38%, transparent));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--bg-elevated) 38%, transparent),
+    transparent 18%,
+    transparent 82%,
+    color-mix(in srgb, var(--bg-elevated) 38%, transparent)
+  );
   opacity: 0.68;
 }
 
@@ -458,7 +479,12 @@ h3 {
   height: 4px;
   margin-bottom: 28px;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent), var(--logo-blue-light) 56%, var(--gold));
+  background: linear-gradient(
+    90deg,
+    var(--accent),
+    var(--logo-blue-light) 56%,
+    var(--gold)
+  );
   content: "";
 }
 
@@ -651,9 +677,21 @@ h3 {
   aspect-ratio: 1.15;
   border-radius: 999px;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--surface) 84%, transparent) 0 28%, transparent 62%),
-    radial-gradient(circle at 42% 46%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 58%),
-    radial-gradient(circle at 58% 62%, color-mix(in srgb, var(--gold) 14%, transparent), transparent 54%);
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--surface) 84%, transparent) 0 28%,
+      transparent 62%
+    ),
+    radial-gradient(
+      circle at 42% 46%,
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle at 58% 62%,
+      color-mix(in srgb, var(--gold) 14%, transparent),
+      transparent 54%
+    );
   content: "";
   filter: blur(8px);
   opacity: 0.92;
@@ -668,8 +706,9 @@ h3 {
   width: min(56%, 390px);
   height: auto;
   transform: translate3d(-50%, -50%, 0);
-  filter:
-    drop-shadow(0 22px 36px color-mix(in srgb, var(--accent) 18%, transparent))
+  filter: drop-shadow(
+      0 22px 36px color-mix(in srgb, var(--accent) 18%, transparent)
+    )
     drop-shadow(0 8px 18px color-mix(in srgb, var(--gold) 9%, transparent));
 }
 
@@ -686,7 +725,11 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 92%, var(--accent-soft)), var(--surface) 48%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 92%, var(--accent-soft)),
+      var(--surface) 48%
+    ),
     var(--surface);
   box-shadow: var(--shadow-soft);
   padding: clamp(24px, 4vw, 42px);
@@ -694,7 +737,11 @@ h3 {
 
 .analysis-card:nth-child(2) {
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 88%, var(--gold-soft)), var(--surface) 54%),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 88%, var(--gold-soft)),
+      var(--surface) 54%
+    ),
     var(--surface);
 }
 
@@ -810,7 +857,8 @@ h3 {
   grid-auto-flow: column;
   gap: 20px;
   overflow-x: auto;
-  scrollbar-color: var(--accent) color-mix(in srgb, var(--line) 46%, transparent);
+  scrollbar-color: var(--accent)
+    color-mix(in srgb, var(--line) 46%, transparent);
   scrollbar-width: thin;
   padding: 8px 74px 22px 0;
 }
@@ -848,7 +896,11 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 96%, var(--surface-tint)), var(--surface)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 96%, var(--surface-tint)),
+      var(--surface)
+    ),
     var(--surface);
   box-shadow: var(--shadow-soft);
 }
@@ -903,7 +955,12 @@ h3 {
 .skeleton-media {
   overflow: hidden;
   background:
-    linear-gradient(100deg, transparent, color-mix(in srgb, var(--accent) 16%, transparent), transparent),
+    linear-gradient(
+      100deg,
+      transparent,
+      color-mix(in srgb, var(--accent) 16%, transparent),
+      transparent
+    ),
     var(--surface-raised);
 }
 
@@ -962,7 +1019,11 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 82%, var(--accent-soft)), var(--surface)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 82%, var(--accent-soft)),
+      var(--surface)
+    ),
     var(--surface);
   padding: 28px;
   color: var(--muted);
@@ -988,7 +1049,11 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--surface) 94%, var(--surface-tint)), var(--surface)),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 94%, var(--surface-tint)),
+      var(--surface)
+    ),
     var(--surface);
   box-shadow: var(--shadow-soft);
   padding: 26px;
@@ -1028,8 +1093,16 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(circle at 16% 22%, color-mix(in srgb, var(--gold-soft) 84%, transparent), transparent 22rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--surface) 72%, var(--accent-soft)), var(--surface) 62%),
+    radial-gradient(
+      circle at 16% 22%,
+      color-mix(in srgb, var(--gold-soft) 84%, transparent),
+      transparent 22rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface) 72%, var(--accent-soft)),
+      var(--surface) 62%
+    ),
     var(--surface);
   box-shadow: var(--shadow);
   padding: clamp(30px, 7vw, 74px);
@@ -1074,7 +1147,18 @@ h3 {
 }
 
 .star-mark {
-  clip-path: polygon(50% 5%, 61% 36%, 94% 36%, 67% 55%, 78% 88%, 50% 68%, 22% 88%, 33% 55%, 6% 36%, 39% 36%);
+  clip-path: polygon(
+    50% 5%,
+    61% 36%,
+    94% 36%,
+    67% 55%,
+    78% 88%,
+    50% 68%,
+    22% 88%,
+    33% 55%,
+    6% 36%,
+    39% 36%
+  );
   background: linear-gradient(145deg, #fff4b8, var(--gold) 60%, #b8751f);
 }
 
@@ -1188,9 +1272,21 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(circle at 84% 44%, color-mix(in srgb, var(--accent-soft) 82%, transparent), transparent 19rem),
-    radial-gradient(circle at 20% 12%, color-mix(in srgb, var(--gold-soft) 68%, transparent), transparent 17rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--surface) 82%, var(--accent-soft)), var(--surface) 62%),
+    radial-gradient(
+      circle at 84% 44%,
+      color-mix(in srgb, var(--accent-soft) 82%, transparent),
+      transparent 19rem
+    ),
+    radial-gradient(
+      circle at 20% 12%,
+      color-mix(in srgb, var(--gold-soft) 68%, transparent),
+      transparent 17rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface) 82%, var(--accent-soft)),
+      var(--surface) 62%
+    ),
     var(--surface);
   box-shadow: var(--shadow);
   padding: clamp(34px, 8vw, 74px);
@@ -1244,8 +1340,16 @@ h3 {
   inset: 7%;
   border-radius: 50%;
   background:
-    radial-gradient(circle, color-mix(in srgb, var(--surface-tint) 62%, transparent), transparent 58%),
-    radial-gradient(circle, color-mix(in srgb, var(--accent-soft) 54%, transparent), transparent 70%);
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--surface-tint) 62%, transparent),
+      transparent 58%
+    ),
+    radial-gradient(
+      circle,
+      color-mix(in srgb, var(--accent-soft) 54%, transparent),
+      transparent 70%
+    );
   filter: blur(2px);
   content: "";
 }
@@ -1254,7 +1358,9 @@ h3 {
   position: relative;
   width: min(76%, 296px);
   height: auto;
-  filter: drop-shadow(0 24px 42px color-mix(in srgb, var(--accent) 18%, transparent));
+  filter: drop-shadow(
+    0 24px 42px color-mix(in srgb, var(--accent) 18%, transparent)
+  );
 }
 
 .gallery-dialog {
@@ -1287,8 +1393,16 @@ h3 {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(circle at 16% 18%, color-mix(in srgb, var(--gold-soft) 72%, transparent), transparent 18rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--surface) 88%, var(--accent-soft)), var(--surface) 62%),
+    radial-gradient(
+      circle at 16% 18%,
+      color-mix(in srgb, var(--gold-soft) 72%, transparent),
+      transparent 18rem
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--surface) 88%, var(--accent-soft)),
+      var(--surface) 62%
+    ),
     var(--surface);
   box-shadow: var(--shadow);
   padding: clamp(28px, 5vw, 46px);
@@ -1440,7 +1554,6 @@ h3 {
   .citation-button:hover .button-icon.cite-mark {
     animation: citeWiggle 520ms var(--ease-emphasized) both;
   }
-
 }
 
 @keyframes logoSettle {
@@ -1604,7 +1717,11 @@ h3 {
         color-mix(in srgb, var(--surface) 86%, transparent) 84%,
         transparent
       ),
-      radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%);
+      radial-gradient(
+        circle at 50% 50%,
+        color-mix(in srgb, var(--accent) 12%, transparent),
+        transparent 68%
+      );
     box-shadow: var(--shadow-nav);
     content: "";
     opacity: 0.96;

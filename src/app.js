@@ -30,7 +30,9 @@ function renderState(track, className, message) {
 }
 
 function getSystemTheme() {
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 function getStoredTheme() {
@@ -52,19 +54,30 @@ function storeTheme(theme) {
 function applyTheme(theme, shouldStore = false) {
   const normalizedTheme = theme === "light" ? "light" : "dark";
   document.documentElement.dataset.theme = normalizedTheme;
-  themeColorMeta?.setAttribute("content", normalizedTheme === "dark" ? "#0b1118" : "#f6f8fb");
+  themeColorMeta?.setAttribute(
+    "content",
+    normalizedTheme === "dark" ? "#0b1118" : "#f6f8fb",
+  );
   if (themeToggle) {
     const nextTheme = normalizedTheme === "dark" ? "light" : "dark";
     themeToggle.setAttribute("aria-label", `Switch to ${nextTheme} mode`);
-    themeToggle.setAttribute("aria-pressed", normalizedTheme === "dark" ? "true" : "false");
+    themeToggle.setAttribute(
+      "aria-pressed",
+      normalizedTheme === "dark" ? "true" : "false",
+    );
   }
   if (shouldStore) storeTheme(normalizedTheme);
 }
 
 function initThemeToggle() {
-  applyTheme(getStoredTheme() || document.documentElement.dataset.theme || getSystemTheme());
+  applyTheme(
+    getStoredTheme() ||
+      document.documentElement.dataset.theme ||
+      getSystemTheme(),
+  );
   themeToggle?.addEventListener("click", () => {
-    const currentTheme = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+    const currentTheme =
+      document.documentElement.dataset.theme === "dark" ? "dark" : "light";
     applyTheme(currentTheme === "dark" ? "light" : "dark", true);
   });
 }
@@ -80,7 +93,11 @@ async function loadJson(url) {
 function renderReleases(releases) {
   if (!releaseTrack) return;
   if (!releases.length) {
-    renderState(releaseTrack, "empty-state", "No release notes were found in NEWS.md.");
+    renderState(
+      releaseTrack,
+      "empty-state",
+      "No release notes were found in NEWS.md.",
+    );
     return;
   }
 
@@ -92,7 +109,7 @@ function renderReleases(releases) {
       content.innerHTML = release.html || "<p>No details yet.</p>";
       card.append(title, content);
       return card;
-    })
+    }),
   );
 }
 
@@ -139,19 +156,27 @@ function renderScreenshots(items) {
       button.append(image, title);
       card.append(button);
       return card;
-    })
+    }),
   );
 }
 
 function initDialog() {
-  document.querySelector("[data-dialog-close]")?.addEventListener("click", () => {
-    galleryDialog?.close();
-  });
-  galleryPrevious?.addEventListener("click", () => showGalleryItem(currentGalleryIndex - 1));
-  galleryNext?.addEventListener("click", () => showGalleryItem(currentGalleryIndex + 1));
+  document
+    .querySelector("[data-dialog-close]")
+    ?.addEventListener("click", () => {
+      galleryDialog?.close();
+    });
+  galleryPrevious?.addEventListener("click", () =>
+    showGalleryItem(currentGalleryIndex - 1),
+  );
+  galleryNext?.addEventListener("click", () =>
+    showGalleryItem(currentGalleryIndex + 1),
+  );
   galleryDialog?.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
-    const protectedTarget = target?.closest(".gallery-frame img, .dialog-close, .gallery-nav");
+    const protectedTarget = target?.closest(
+      ".gallery-frame img, .dialog-close, .gallery-nav",
+    );
     if (!protectedTarget) galleryDialog.close();
   });
   galleryDialog?.addEventListener("close", () => {
@@ -177,7 +202,8 @@ function initDialog() {
 
 function renderCitation(citation) {
   if (!citationText) return;
-  citationText.textContent = citation.formatted || "Citation details could not be compiled.";
+  citationText.textContent =
+    citation.formatted || "Citation details could not be compiled.";
   if (citationDownload && citation.download) {
     citationDownload.href = citation.download;
   }
@@ -230,8 +256,8 @@ function initActiveNavigation() {
     },
     {
       rootMargin: "-32% 0px -48% 0px",
-      threshold: [0.08, 0.2, 0.42, 0.7]
-    }
+      threshold: [0.08, 0.2, 0.42, 0.7],
+    },
   );
 
   sections.forEach((section) => observer.observe(section));
@@ -242,21 +268,30 @@ async function hydrateGeneratedContent() {
     const releases = await loadJson("./assets/generated/releases.json");
     renderReleases(releases);
   } catch {
-    renderState(releaseTrack, "error-state", "Release notes could not be loaded.");
+    renderState(
+      releaseTrack,
+      "error-state",
+      "Release notes could not be loaded.",
+    );
   }
 
   try {
     const screenshots = await loadJson("./assets/generated/screenshots.json");
     renderScreenshots(screenshots);
   } catch {
-    renderState(screenshotsTrack, "error-state", "Screenshots could not be loaded.");
+    renderState(
+      screenshotsTrack,
+      "error-state",
+      "Screenshots could not be loaded.",
+    );
   }
 
   try {
     const citation = await loadJson("./assets/generated/citation.json");
     renderCitation(citation);
   } catch {
-    if (citationText) citationText.textContent = "Citation details could not be loaded.";
+    if (citationText)
+      citationText.textContent = "Citation details could not be loaded.";
   }
 }
 
