@@ -456,6 +456,7 @@ h3 {
 }
 
 .hero-grid > *,
+.releases > *,
 .support > *,
 .analysis-grid > *,
 .features-grid > *,
@@ -840,10 +841,20 @@ h3 {
   font-size: 0.95rem;
 }
 
+.releases {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.42fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+
+.releases .section-copy {
+  margin-bottom: 0;
+}
+
 .release-list {
   display: grid;
   gap: 12px;
-  max-width: 860px;
 }
 
 .release-item {
@@ -1728,9 +1739,14 @@ h3 {
   }
 
   .hero-grid,
+  .releases,
   .support,
   .analysis-grid {
     grid-template-columns: 1fr;
+  }
+
+  .releases .section-copy {
+    margin-bottom: 28px;
   }
 
   .features-grid {
