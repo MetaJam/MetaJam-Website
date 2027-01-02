@@ -96,8 +96,7 @@ function renderInline(markdown) {
   );
   safe = safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
   links.forEach((link, index) => {
-    const href = escapeHtml(link.href);
-    const label = escapeHtml(link.label);
+    const { href, label } = link;
     safe = safe.replace(
       `@@LINK${index}@@`,
       `<a href="${href}" target="_blank" rel="noreferrer">${label}</a>`,

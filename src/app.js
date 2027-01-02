@@ -9,6 +9,7 @@ const citationDialog = document.querySelector("#citationDialog");
 const citationOpen = document.querySelector("[data-citation-open]");
 const citationClose = document.querySelector("[data-citation-close]");
 const citationText = document.querySelector("[data-citation-text]");
+const citationCopy = document.querySelector("[data-citation-copy]");
 const citationDownload = document.querySelector("[data-citation-download]");
 const navLinks = document.querySelectorAll(".nav-links a[href^='#']");
 const themeToggle = document.querySelector("[data-theme-toggle]");
@@ -90,6 +91,26 @@ async function loadJson(url) {
   return response.json();
 }
 
+const initialVisibleReleases = 5;
+
+function createReleaseItem(release, index) {
+  const item = createElement("details", "release-item");
+  if (index === 0) item.open = true;
+
+  const summary = createElement("summary", "release-summary");
+  const titleGroup = createElement("span", "release-summary-title");
+  titleGroup.append(createElement("span", "release-version", release.title));
+  if (index === 0) {
+    titleGroup.append(createElement("span", "release-badge", "Latest"));
+  }
+  summary.append(titleGroup);
+
+  const content = createElement("div", "release-body");
+  content.innerHTML = release.html || "<p>No details yet.</p>";
+  item.append(summary, content);
+  return item;
+}
+
 function renderReleases(releases) {
   if (!releaseTrack) return;
   if (!releases.length) {
@@ -101,16 +122,29 @@ function renderReleases(releases) {
     return;
   }
 
-  releaseTrack.replaceChildren(
-    ...releases.map((release) => {
-      const card = createElement("article", "release-card");
-      const title = createElement("h3", "", release.title);
-      const content = createElement("div");
-      content.innerHTML = release.html || "<p>No details yet.</p>";
-      card.append(title, content);
-      return card;
-    }),
+  const visible = releases.slice(0, initialVisibleReleases);
+  const older = releases.slice(initialVisibleReleases);
+  const nodes = visible.map((release, index) =>
+    createReleaseItem(release, index),
   );
+
+  if (older.length) {
+    const showMore = createElement(
+      "button",
+      "button secondary release-more",
+      `Show older releases (${older.length})`,
+    );
+    showMore.type = "button";
+    showMore.addEventListener("click", () => {
+      const olderNodes = older.map((release, offset) =>
+        createReleaseItem(release, initialVisibleReleases + offset),
+      );
+      showMore.replaceWith(...olderNodes);
+    });
+    nodes.push(showMore);
+  }
+
+  releaseTrack.replaceChildren(...nodes);
 }
 
 function showGalleryItem(index) {
@@ -200,10 +234,17 @@ function initDialog() {
   });
 }
 
+let formattedCitation = "";
+let citationCopyResetTimer = 0;
+
 function renderCitation(citation) {
   if (!citationText) return;
+  formattedCitation = citation.formatted?.trim() || "";
   citationText.textContent =
-    citation.formatted || "Citation details could not be compiled.";
+    formattedCitation || "Citation details could not be compiled.";
+  if (citationCopy) {
+    citationCopy.disabled = !formattedCitation;
+  }
   if (citationDownload && citation.download) {
     citationDownload.href = citation.download;
   }
@@ -217,6 +258,19 @@ function initCitationDialog() {
     }
   });
   citationClose?.addEventListener("click", () => citationDialog?.close());
+  citationCopy?.addEventListener("click", async () => {
+    if (!formattedCitation) return;
+    try {
+      await navigator.clipboard.writeText(formattedCitation);
+      citationCopy.textContent = "Copied";
+      clearTimeout(citationCopyResetTimer);
+      citationCopyResetTimer = window.setTimeout(() => {
+        citationCopy.textContent = "Copy citation";
+      }, 2000);
+    } catch {
+      // Clipboard API can be unavailable in restricted contexts.
+    }
+  });
   citationDialog?.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     const protectedTarget = target?.closest(".citation-dialog-panel");
@@ -241,26 +295,39 @@ function initActiveNavigation() {
   const sections = [...navLinks]
     .map((link) => document.querySelector(link.getAttribute("href")))
     .filter(Boolean);
+  if (!sections.length) return;
 
-  if (!("IntersectionObserver" in window)) {
-    setActiveNavigation(sections[0]?.id || "metajam");
-    return;
+  let frameId = 0;
+
+  function updateActiveSection() {
+    frameId = 0;
+    const atBottom =
+      window.innerHeight + window.scrollY >=
+      document.documentElement.scrollHeight - 24;
+    if (atBottom) {
+      setActiveNavigation(sections.at(-1).id);
+      return;
+    }
+
+    const triggerLine = window.innerHeight * 0.4;
+    let activeId = sections[0].id;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= triggerLine) {
+        activeId = section.id;
+      }
+    }
+    setActiveNavigation(activeId);
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      const visible = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveNavigation(visible.target.id);
-    },
-    {
-      rootMargin: "-32% 0px -48% 0px",
-      threshold: [0.08, 0.2, 0.42, 0.7],
-    },
-  );
+  function scheduleUpdate() {
+    if (!frameId) {
+      frameId = window.requestAnimationFrame(updateActiveSection);
+    }
+  }
 
-  sections.forEach((section) => observer.observe(section));
+  window.addEventListener("scroll", scheduleUpdate, { passive: true });
+  window.addEventListener("resize", scheduleUpdate, { passive: true });
+  updateActiveSection();
 }
 
 async function hydrateGeneratedContent() {
@@ -290,6 +357,8 @@ async function hydrateGeneratedContent() {
     const citation = await loadJson("./assets/generated/citation.json");
     renderCitation(citation);
   } catch {
+    formattedCitation = "";
+    if (citationCopy) citationCopy.disabled = true;
     if (citationText)
       citationText.textContent = "Citation details could not be loaded.";
   }
